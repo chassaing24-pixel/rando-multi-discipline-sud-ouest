@@ -416,7 +416,7 @@ async function loadPropositions() {
     return;
   }
 
-  data.forEach(sortie => {
+   for (const sortie of data) {
     const fiche = document.createElement("article");
     fiche.className = "sortie-card";
 
