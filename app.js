@@ -626,7 +626,7 @@ async function loadInscriptionsOrganisateur() {
   const zone = document.getElementById("inscriptions-organisateur");
   const espace = document.getElementById("espace-organisateur");
 
-  if (!zone || !client) return;
+if (!zone || !espace || !client) return;
 
   const { data: userData } = await client.auth.getUser();
   const user = userData?.user;
