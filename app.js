@@ -457,6 +457,35 @@ details.textContent =
       });
     }
 
+    
+    // Afficher les documents joints par l'organisateur
+    if (Array.isArray(sortie.Documents) && sortie.Documents.length > 0) {
+      const titreDocuments = document.createElement("p");
+      titreDocuments.textContent = "Documents joints :";
+      fiche.appendChild(titreDocuments);
+
+      for (const chemin of sortie.Documents) {
+        const { data: fichier, error: erreurFichier } =
+          await client.storage
+            .from("documents-randonnees")
+            .createSignedUrl(chemin, 3600);
+
+        if (erreurFichier || !fichier?.signedUrl) {
+          const erreur = document.createElement("p");
+          erreur.textContent = "Document inaccessible.";
+          fiche.appendChild(erreur);
+          continue;
+        }
+
+        const lien = document.createElement("a");
+        lien.href = fichier.signedUrl;
+        lien.target = "_blank";
+        lien.rel = "noopener noreferrer";
+        lien.textContent = "Consulter un document";
+        fiche.appendChild(lien);
+      }
+    }
+
     fiche.append(valider, refuser);
     zone.appendChild(fiche);
   });
