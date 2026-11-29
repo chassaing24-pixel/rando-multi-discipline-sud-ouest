@@ -553,11 +553,11 @@ async function loadInscriptions() {
 
     const infos = document.createElement("p");
     infos.textContent =
-      "Participant : " + inscription.prenom + " " + inscription.nom +
-      " · E-mail : " + inscription.email +
-      " · Téléphone : " + (inscription.telephone || "Non renseigné") +
-      " · Participants : " + inscription.nombre_participants;
-
+    "Participant : " + inscription["prénom"] + " " + inscription.nom +
+" · E-mail : " + inscription.email +
+" · Téléphone : " + (inscription["téléphone"] || "Non renseigné") +
+" · Participants : " + inscription["nombre de participants"];
+    
     const message = document.createElement("p");
     message.textContent = inscription.message || "Aucun message.";
 
