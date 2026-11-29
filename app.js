@@ -486,9 +486,9 @@ details.textContent =
       }
     }
 
-    fiche.append(valider, refuser);
+      fiche.append(valider, refuser);
     zone.appendChild(fiche);
-  });
+  }
 }
 
 
