@@ -533,7 +533,7 @@ async function actualiserEspace() {
 async function loadInscriptions() {
   const zone = document.getElementById("inscriptions-recues");
 
-  if (!zone || !client) return;
+if (!zone || !espace || !client) return;
 
   const { data: userData } = await client.auth.getUser();
   const user = userData.user;
