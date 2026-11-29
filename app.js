@@ -656,21 +656,21 @@ async function loadInscriptionsOrganisateur() {
     titre.textContent = titresSorties[inscription.sortie_id] || "Randonnée";
     fiche.appendChild(titre);
 
-    const details = [
-      "Nom : " + inscription.nom,
-      "Prénom : " + inscription.prenom,
-      "E-mail : " + inscription.email,
-      "Téléphone : " + (inscription.telephone || "Non renseigné"),
-      "Participants : " + inscription.nombre_participants,
-      "Message : " + (inscription.message || "Aucun")
-    ];
+   const details = [
+  "Nom : " + inscription.nom,
+  "Prénom : " + inscription["prénom"],
+  "E-mail : " + inscription.email,
+  "Téléphone : " + (inscription["téléphone"] || "Non renseigné"),
+  "Participants : " + inscription["nombre de participants"],
+  "Message : " + (inscription.message || "Aucun")
+];
 
-    details.forEach(detail => {
-      const ligne = document.createElement("p");
-      ligne.textContent = detail;
-      fiche.appendChild(ligne);
-    });
-
+details.forEach(detail => {
+  const ligne = document.createElement("p");
+  ligne.textContent = detail;
+  fiche.appendChild(ligne);
+});
+    
     for (const chemin of inscription.documents || []) {
       const { data, error } = await client.storage
         .from("documents-inscriptions")
