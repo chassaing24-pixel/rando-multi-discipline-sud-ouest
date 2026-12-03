@@ -7,6 +7,14 @@ const client = (window.supabase && cfg.url && cfg.anonKey)
   ? window.supabase.createClient(cfg.url, cfg.anonKey)
   : null;
 
+client?.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    console.error(error);
+    return;
+  }
+  console.log("Session disponible :", !!data.session);
+});
+
 // Afficher le champ du lien externe selon le mode d'inscription
 const modeInscriptionSelect = document.getElementById("mode-inscription-sortie");
 const zoneLienInscription = document.getElementById("zone-lien-inscription");
